@@ -1,11 +1,11 @@
-# 🚀 OpenShell Roadmap & Vision
+# 🚀 Zenith CLI Roadmap & Vision
 
-Developed by **OpenGit**, OpenShell is evolving from a powerful CLI to a distributed intelligence network. This roadmap outlines the strategic pillars that will define the future of the platform.
+Developed by **OpenGit**, Zenith CLI is evolving from a powerful CLI to a distributed intelligence network. This roadmap outlines the strategic pillars that will define the future of the platform.
 
 ---
 
 ## 🧠 Pillar 1: Autodidaxis (Continuous Learning)
-*Making OpenShell intuitive by learning from every interaction.*
+*Making Zenith CLI intuitive by learning from every interaction.*
 
 - [x] **Core Memory System**: Persistent storage for user preferences (`memory.json`).
 - [ ] **Preference Extraction**: Automatically identify and store user preferences from chat history (e.g., preferred languages, output formats).
@@ -21,12 +21,12 @@ Developed by **OpenGit**, OpenShell is evolving from a powerful CLI to a distrib
 - [ ] **Parallel Execution**: Run non-dependent tool calls in parallel to boost performance.
 
 ## 🌐 Pillar 3: Distributed Connectivity
-*Expanding OpenShell beyond a single machine into a unified network.*
+*Expanding Zenith CLI beyond a single machine into a unified network.*
 
 - [ ] **ShellHub Integration**: Native support for remote management via ShellHub.
-- [ ] **Node Discovery**: Auto-discovery of OpenShell nodes in a local network (Raspberry Pi, Servers, Containers).
+- [ ] **Node Discovery**: Auto-discovery of Zenith CLI nodes in a local network (Raspberry Pi, Servers, Containers).
 - [ ] **Remote Skill Execution**: Invoke a skill on a remote node as if it were local.
-- [ ] **Secure Node Handshake**: Zero-config encrypted connection between OpenShell instances.
+- [ ] **Secure Node Handshake**: Zero-config encrypted connection between Zenith CLI instances.
 
 ---
 

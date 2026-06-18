@@ -1,4 +1,4 @@
-# <p align="center">🔮 OpenShell</p>
+# <p align="center">🔮 Zenith CLI</p>
 
 <p align="center">
   <strong>The Intelligent, Secure, and Elite AI CLI by OpenGit</strong>
@@ -14,9 +14,9 @@
 
 ## ✨ Overview
 
-**OpenShell** is a professional-grade terminal assistant designed for power users who demand speed, security, and a premium experience. Developed by **OpenGit**, it bridges the gap between raw shell commands and modern AI intelligence.
+**Zenith CLI** is a professional-grade terminal assistant designed for power users who demand speed, security, and a premium experience. Developed by **OpenGit**, it bridges the gap between raw shell commands and modern AI intelligence.
 
-With its signature **Deep Purple** aesthetic and refined interaction model, OpenShell version **2.5.0** introduces native Gemini support, hardened security protocols, and a more obedient agent personality.
+With its signature **Deep Purple** aesthetic and refined interaction model, Zenith CLI version **2.5.0** introduces native Gemini support, hardened security protocols, and a more obedient agent personality.
 
 ## 🌟 What's New in v2.5.0
 
@@ -25,18 +25,18 @@ With its signature **Deep Purple** aesthetic and refined interaction model, Open
 - 🛡️ **Hardened Security**: Multi-layer protection against dangerous commands (`sudo`, `apt`, etc.) even in autonomous mode.
 - 🎨 **Premium UI**: Cohesive purple-themed interface with optimized markdown rendering and smooth streaming.
 - 🤖 **Strict Obedience**: Reprogrammed agent personality that follows literal commands and stops hallucinations.
-- 🧹 **Anti-Watermark Purge**: Cleaned up legacy project references to ensure a 100% pure OpenShell experience.
+- 🧹 **Anti-Watermark Purge**: Cleaned up legacy project references to ensure a 100% pure Zenith CLI experience.
 
 ## 🚀 Key Capabilities
 
 - 🤖 **Multi-Provider Intelligence**: Support for **Gemini**, **OpenAI**, **Anthropic**, **OpenRouter**, and **Ollama**.
-- 🧠 **Skills System**: Expand capabilities by adding Markdown files to `~/.openshell/skills/`.
+- 🧠 **Skills System**: Expand capabilities by adding Markdown files to `~/.zenith/skills/`.
 - 🔒 **Security-First Architecture**: Intelligent command flagging and manual confirmation for high-risk actions.
 - 📜 **Clean Conversation**: Auto-cleaning of tool outputs and model-specific history management.
 
 ## 🗺️ Roadmap & Vision
 
-OpenShell is on a journey to become a fully distributed intelligence network. Check out our **[ROADMAP.md](./ROADMAP.md)** to see how we're implementing:
+Zenith CLI is on a journey to become a fully distributed intelligence network. Check out our **[ROADMAP.md](./ROADMAP.md)** to see how we're implementing:
 - **Autodidaxis**: Continuous self-learning from user interactions.
 - **Smart Orchestration**: Intelligent workflow automation.
 - **Distributed Connectivity**: Multi-node agent coordination.
@@ -45,10 +45,10 @@ OpenShell is on a journey to become a fully distributed intelligence network. Ch
 
 ```bash
 # Start the premium experience
-openshell chat
+zenith chat
 
 # Configure your provider (Try the new Gemini option!)
-openshell config
+zenith config
 
 # Clean context and start fresh
 /clear context
@@ -56,7 +56,7 @@ openshell config
 
 ## 🛡 Security & Safety
 
-OpenShell 2.1.0 implements a **Zero-Trust** execution model:
+Zenith CLI 2.1.0 implements a **Zero-Trust** execution model:
 - **Sensitive Command Blocking**: Patterns like `sudo`, `rm -rf`, and package managers are automatically flagged.
 - **Loop Protection**: Capped tool call loops to prevent AI "hallucination spirals".
 - **User Confirmation**: Critical actions always require a manual "Yes" regardless of the autonomy mode.
@@ -65,5 +65,5 @@ OpenShell 2.1.0 implements a **Zero-Trust** execution model:
 
 <p align="center">
   Developed with excellence by <strong>OpenGit</strong><br>
-  <a href="https://opengitcode.github.io/OpenShell/">Website</a> • <a href="https://github.com/OpenGitCode/">GitHub</a>
+  <a href="https://opengitcode.github.io/Zenith CLI/">Website</a> • <a href="https://github.com/OpenGitCode/">GitHub</a>
 </p>

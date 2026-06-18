@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import os from 'os';
 
-export const OPEN_SHELL_DIR = path.join(os.homedir(), '.openshell');
+export const OPEN_SHELL_DIR = path.join(os.homedir(), '.zenith');
 export const SKILLS_DIR = path.join(OPEN_SHELL_DIR, 'skills');
 export const CONTEXT_DIR = path.join(OPEN_SHELL_DIR, 'context');
 export const MCP_DIR = path.join(OPEN_SHELL_DIR, 'mcp');
@@ -20,7 +20,7 @@ export function ensureDirectories() {
     // Crear habilidad por defecto si no existe
     const defaultSkillPath = path.join(SKILLS_DIR, 'default.md');
     if (!fs.existsSync(defaultSkillPath)) {
-        const content = `# OpenShell Core Skills
+        const content = `# Zenith CLI Core Skills
 - **Navigation**: Always verify the current directory before suggesting file operations.
 - **Safety**: Do not suggest deleting system files or sensitive directories like /etc, /boot, or hidden system files unless explicitly asked.
 - **Tool Usage**: Use \`ls\`, \`cat\`, \`grep\`, and \`find\` to understand the environment.

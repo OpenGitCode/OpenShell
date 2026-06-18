@@ -16,8 +16,8 @@ export class OpenRouterProvider implements Provider {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${apiKey}`,
-                    'HTTP-Referer': 'https://github.com/OpenGit/OpenShell',
-                    'X-Title': 'OpenShell CLI',
+                    'HTTP-Referer': 'https://github.com/OpenGit/Zenith CLI',
+                    'X-Title': 'Zenith CLI CLI',
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({

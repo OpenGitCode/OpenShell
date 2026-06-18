@@ -63,3 +63,29 @@ export function clearTerminal() {
     process.stdout.write('\x1bc');
     return "Terminal cleared.";
 }
+
+export function getSystemInfo() {
+    const os = require('os');
+    return JSON.stringify({
+        platform: process.platform,
+        arch: process.arch,
+        cpu: os.cpus()[0].model,
+        totalMemory: `${Math.round(os.totalmem() / 1024 / 1024 / 1024)}GB`,
+        freeMemory: `${Math.round(os.freemem() / 1024 / 1024 / 1024)}GB`,
+        uptime: `${Math.round(os.uptime() / 3600)} hours`,
+        nodeVersion: process.version
+    }, null, 2);
+}
+
+export function listFiles(dirPath: string) {
+    if (isSensitivePath(dirPath)) {
+        return `Error: Access to sensitive path ${dirPath} is blocked.`;
+    }
+    try {
+        if (!fs.existsSync(dirPath)) return `Error: Directory ${dirPath} does not exist.`;
+        const files = fs.readdirSync(dirPath);
+        return files.join('\n');
+    } catch (error: any) {
+        return `Error listing files: ${error.message}`;
+    }
+}

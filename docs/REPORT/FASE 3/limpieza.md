@@ -1,4 +1,4 @@
-# Plan de Limpieza y Optimización - OpenShell
+# Plan de Limpieza y Optimización - Zenith CLI
 
 Análisis de elementos obsoletos y oportunidades de mejora para los componentes existentes del sistema.
 

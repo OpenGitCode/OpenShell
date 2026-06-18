@@ -1,10 +1,10 @@
-# Propuestas de Innovación y Creatividad - OpenShell
+# Propuestas de Innovación y Creatividad - Zenith CLI
 
-Este informe presenta nuevas funcionalidades, nombres estratégicos y el diseño de la identidad visual (mascotas) para el futuro de OpenShell.
+Este informe presenta nuevas funcionalidades, nombres estratégicos y el diseño de la identidad visual (mascotas) para el futuro de Zenith CLI.
 
 ## 1. Nuevas Funcionalidades (No Agregadas)
 
-1.  **OpenShell Snapshots (Puntos de Restauración)**:
+1.  **Zenith CLI Snapshots (Puntos de Restauración)**:
     *   Permite al usuario decir "Guarda este punto". El agente guarda la memoria actual, las variables de entorno y los archivos abiertos. Si algo sale mal, puedes volver al snapshot anterior.
 2.  **Modo Forense (Seguridad Activa)**:
     *   Un agente que monitorea constantemente los intentos de inicio de sesión fallidos y cambios sospechosos en archivos críticos, alertando al usuario en la terminal con una alerta roja.

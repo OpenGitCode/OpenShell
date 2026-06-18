@@ -4,6 +4,7 @@ import { OllamaProvider } from './providers/OllamaProvider.js';
 import { AnthropicProvider } from './providers/AnthropicProvider.js';
 import { OpenRouterProvider } from './providers/OpenRouterProvider.js';
 import { GeminiProvider } from './providers/GeminiProvider.js';
+import { GroqProvider } from './providers/GroqProvider.js';
 import { Memory } from './Memory.js';
 import config from './Config.js';
 import { getSkillsSummary, getModelContextDir } from '../utils/FileSystem.js';
@@ -28,6 +29,8 @@ export class Agent {
             this.provider = new OpenRouterProvider();
         } else if (providerType === 'gemini') {
             this.provider = new GeminiProvider();
+        } else if (providerType === 'groq') {
+            this.provider = new GroqProvider();
         } else {
             throw new Error(`Provider ${providerType} not implemented yet.`);
         }
@@ -54,8 +57,6 @@ export class Agent {
     }
 
     async ask(userInput: string, onToken?: (token: string) => void): Promise<string> {
-        const skillsSummary = getSkillsSummary();
-        
         // Procesar menciones de archivos @[archivo.ext]
         const fileRegex = /@\[(.*?)\]/g;
         let fileContext = '';
@@ -75,12 +76,12 @@ export class Agent {
         const skillsSummary = getSkillsSummary();
         const userLearnings = this.memory.getRecall();
 
-        const systemPrompt = `You are OpenShell, a professional and secure AI assistant by OpenGit.
+        const systemPrompt = `You are Zenith CLI, a professional and secure AI assistant by OpenGit.
 Operating System: ${process.platform}
 Architecture: ${process.arch}
 Current User: ${process.env.USER || 'developer'}
 
-Your purpose is to assist the user (Corona, founder of OpenGit) with high-level terminal tasks, automation, and project management.
+Your purpose is to assist the user with high-level terminal tasks, automation, and project management.
 
 ### Key User Learnings & Preferences:
 ${userLearnings}
@@ -90,7 +91,7 @@ ${skillsSummary}
 
 Rules:
 1. OBEY: Execute commands exactly as asked.
-2. IDENTITY: Check your skills to know more about OpenShell/OpenGit.
+2. IDENTITY: Check your skills to know more about Zenith CLI/OpenGit.
 3. NO INSTALLS: Never use wget, curl, or apt to install.
 4. STOP: If a command fails, wait for user instructions.
 5. FORMAT: TOOL_CALL: {"tool": "execute_command", "command": "cmd"}`;

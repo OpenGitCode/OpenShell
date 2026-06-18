@@ -1,6 +1,6 @@
-# Auditoría de Seguridad y Vulnerabilidades - OpenShell
+# Auditoría de Seguridad y Vulnerabilidades - Zenith CLI
 
-Este documento detalla las vulnerabilidades encontradas en el código fuente de OpenShell v2.5.0 y los errores de lógica que podrían afectar su estabilidad.
+Este documento detalla las vulnerabilidades encontradas en el código fuente de Zenith CLI v2.5.0 y los errores de lógica que podrían afectar su estabilidad.
 
 ## 1. Vulnerabilidades de Seguridad
 
@@ -18,7 +18,7 @@ Este documento detalla las vulnerabilidades encontradas en el código fuente de 
 
 ### C. Exposición de Logs en Directorios Temporales
 *   **Archivo afectado**: `src/commands/chat.ts`
-*   **Descripción**: Los resultados de cada ejecución de herramienta se escriben en `/tmp/openshell_tool_*.log`.
+*   **Descripción**: Los resultados de cada ejecución de herramienta se escriben en `/tmp/zenith_tool_*.log`.
 *   **Cómo explotarlo**: En sistemas multi-usuario, cualquier usuario con acceso al sistema de archivos puede leer estos archivos temporales, ya que por defecto suelen tener permisos de lectura global.
 *   **Impacto**: Robo de información confidencial que haya pasado por las herramientas de la IA (contenido de archivos, resultados de búsqueda web).
 

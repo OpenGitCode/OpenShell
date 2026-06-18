@@ -8,7 +8,7 @@ export class GeminiProvider implements Provider {
         const model = config.get('model') || 'gemini-1.5-flash';
 
         if (!apiKey) {
-            throw new Error('Gemini API Key not configured. Use "openshell config" to set it.');
+            throw new Error('Gemini API Key not configured. Use "zenith config" to set it.');
         }
 
         // Convertir mensajes al formato de Gemini

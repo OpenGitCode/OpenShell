@@ -4,7 +4,7 @@ import fs from 'fs';
 import { MCP_DIR } from '../utils/FileSystem.js';
 
 export function listMCP() {
-    console.log(chalk.cyan('OpenShell MCP Manager'));
+    console.log(chalk.cyan('Zenith CLI MCP Manager'));
     if (!fs.existsSync(MCP_DIR)) {
         console.log(chalk.yellow('MCP directory not found.'));
         return;

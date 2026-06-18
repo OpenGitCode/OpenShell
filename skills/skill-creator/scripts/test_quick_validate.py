@@ -51,7 +51,7 @@ allowed-tools:
   - gh
 metadata: |
   {
-    "owners": ["team-openshell"]
+    "owners": ["team-zenith"]
   }
 ---
 # Skill

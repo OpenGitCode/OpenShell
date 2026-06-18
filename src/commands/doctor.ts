@@ -22,9 +22,9 @@ function createTable(headers: string[], rows: string[][]) {
 }
 
 export const doctorCommand = new Command('doctor')
-    .description('Diagnose OpenShell configuration and connectivity')
+    .description('Diagnose Zenith CLI configuration and connectivity')
     .action(async () => {
-        console.log(chalk.cyan.bold('\n  🩺 OpenShell Doctor - System Diagnosis\n'));
+        console.log(chalk.cyan.bold('\n  🩺 Zenith CLI Doctor - System Diagnosis\n'));
 
         const results: string[][] = [];
 

@@ -5,7 +5,7 @@ import path from 'path';
 import { SKILLS_DIR } from '../utils/FileSystem.js';
 
 export function listSkills() {
-    console.log(chalk.cyan('OpenShell Skills Manager'));
+    console.log(chalk.cyan('Zenith CLI Skills Manager'));
     if (!fs.existsSync(SKILLS_DIR)) {
         console.log(chalk.yellow('Skills directory not found.'));
         return;

@@ -1,6 +1,6 @@
-# Estrategia de Re-Branding y Expansión - OpenShell
+# Estrategia de Re-Branding y Expansión - Zenith CLI
 
-Guía para la evolución de la marca y la adaptación global del ecosistema OpenShell.
+Guía para la evolución de la marca y la adaptación global del ecosistema Zenith CLI.
 
 ## 1. Mejoras para Re-Branding (OSS)
 
@@ -37,10 +37,10 @@ El Re-Branding debe enfocarse en la "Inteligencia Elite y Segura".
     *   **Español (ES)**: Prioridad máxima para la comunidad hispana.
     *   **Portugués (PT)**: Gran base de desarrolladores en Brasil.
     *   **Japonés (JP)**: Cultura de terminal muy avanzada.
-*   **Comando de Cambio**: `openshell config lang [code]` para cambiar instantáneamente.
+*   **Comando de Cambio**: `zenith config lang [code]` para cambiar instantáneamente.
 
 ### B. Expansión de Lenguajes de Programación
-*   **Polyglot Scripting**: Mejorar el reconocimiento de bloques de código para que OpenShell pueda actuar como un IDE en terminal para:
+*   **Polyglot Scripting**: Mejorar el reconocimiento de bloques de código para que Zenith CLI pueda actuar como un IDE en terminal para:
     *   **Python**: Integración con entornos virtuales (venv).
     *   **Rust**: Ayuda en la gestión de errores de compilación de Cargo.
     *   **Go**: Soporte para microservicios y concurrencia.
