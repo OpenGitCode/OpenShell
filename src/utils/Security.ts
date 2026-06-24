@@ -1,3 +1,5 @@
+import path from 'path';
+
 /**
  * Determines if a command is "safe" to execute without explicit user confirmation.
  * Safe commands are generally read-only or create/modify non-critical files.
@@ -17,14 +19,18 @@ const SENSITIVE_PATTERNS = [
     '.bash_history',
     '.zsh_history',
     '.config/', // Block all config files by default to be safe
-    'history.json' // OpenShell's own history
+    'history.json' // Zenith CLI's own history
 ];
 
 /**
  * Determines if a file path is sensitive.
+ * Uses path normalization to prevent Directory Traversal.
  */
 export function isSensitivePath(filePath: string): boolean {
-    const normalizedPath = filePath.replace(/\\/g, '/').toLowerCase();
+    // Prevent Directory Traversal by resolving the path
+    // We use path.resolve() to get the absolute path and handle ".."
+    const absolutePath = path.resolve(filePath);
+    const normalizedPath = absolutePath.replace(/\\/g, '/').toLowerCase();
     
     // Check for sensitive patterns
     if (SENSITIVE_PATTERNS.some(pattern => normalizedPath.includes(pattern.toLowerCase()))) {
@@ -87,6 +93,12 @@ export function isSafeCommand(command: string): boolean {
     const hasDangerousPattern = dangerousPatterns.some(pattern => cmd.includes(pattern)) || 
                                 sensitivePatterns.some(regex => regex.test(cmd));
     if (hasDangerousPattern) return false;
+
+    // Command Injection Check: block command chaining metacharacters
+    const chainingPatterns = [';', '&&', '||', '|', '`', '$(', '>', '<'];
+    if (chainingPatterns.some(char => cmd.includes(char))) {
+        return false;
+    }
 
     // For conditional safe commands, check if they target sensitive files
     if (isConditionalSafe || isSafeBase) {

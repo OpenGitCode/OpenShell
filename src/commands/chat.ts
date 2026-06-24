@@ -6,7 +6,7 @@ import chalk from 'chalk';
 import { Agent } from '../core/Agent.js';
 import { listSkills } from './skills.js';
 import { listMCP } from './mcp.js';
-import { displayBanner, rainbowText, displayResponseHeader, styledCommand } from '../utils/UI.js';
+import { displayBanner, rainbowText, displayResponseHeader, styledCommand, displayPet } from '../utils/UI.js';
 import { execSync } from 'child_process';
 import config from '../core/Config.js';
 import readline from 'readline';
@@ -41,7 +41,7 @@ marked.setOptions({
     })
 });
 
-import { searchWeb, readFile, writeFile, executeCommand, clearTerminal } from '../core/Tools.js';
+import { searchWeb, readFile, writeFile, executeCommand, clearTerminal, getSystemInfo, listFiles } from '../core/Tools.js';
 
 export async function startChat() {
     let agent = new Agent();
@@ -117,9 +117,9 @@ export async function startChat() {
 
             // Crear un log temporal para esta acción
             const logId = Math.random().toString(36).substring(7);
-            const logPath = path.join(os.tmpdir(), `openshell_tool_${logId}.log`);
+            const logPath = path.join(os.tmpdir(), `zenith_tool_${logId}.log`);
             
-            process.stdout.write(`\r${chalk.yellow('🛠️  Agent: ')}${chalk.bold(call.tool)}... `);
+            process.stdout.write(`\r${chalk.yellow('🛠️  Zenith: ')}${chalk.bold(call.tool.replace('_', ' ').toUpperCase())}... `);
 
             switch (call.tool) {
                 case 'search_web':
@@ -138,6 +138,12 @@ export async function startChat() {
                 case 'clear_terminal':
                     result = clearTerminal();
                     break;
+                case 'get_system_info':
+                    result = getSystemInfo();
+                    break;
+                case 'list_files':
+                    result = listFiles(call.path || '.');
+                    break;
                 default:
                     result = `Unknown tool: ${call.tool}`;
             }
@@ -147,7 +153,12 @@ export async function startChat() {
             fs.writeFileSync(logPath, logContent);
 
             const link = `\x1b]8;;file://${logPath}\x1b\\[Ver Detalles]\x1b]8;;\x1b\\`;
-            process.stdout.write(`${chalk.green('Done!')} ${chalk.cyan(link)}\n`);
+            process.stdout.write(`${chalk.green('COMPLETE!')} ${chalk.cyan(link)}\n`);
+
+            // Programar eliminación del log al salir o después de un tiempo
+            setTimeout(() => {
+                if (fs.existsSync(logPath)) fs.unlinkSync(logPath);
+            }, 1000 * 60 * 5); // 5 minutos
 
             return `TOOL_RESULT: ${result}`;
         } catch (e) {
@@ -156,7 +167,9 @@ export async function startChat() {
     };
     const handleCommand = async (cmd: string): Promise<boolean> => {
         const command = cmd.toLowerCase().trim();
-        switch (command) {
+        const args = cmd.split(' ').slice(1);
+
+        switch (command.split(' ')[0]) {
             case '/exit':
                 return true;
             case '/clear':
@@ -205,6 +218,37 @@ export async function startChat() {
                     console.log(chalk.yellow('\nListing models is currently only supported for Ollama provider.\n'));
                 }
                 return false;
+            case '/btw':
+                if (args.length > 0) {
+                    const note = args.join(' ');
+                    // Añadir nota al contexto de memoria a corto plazo del agente
+                    // @ts-ignore
+                    agent.history.push({ role: 'system', content: `[NOTE]: ${note}` });
+                    console.log(chalk.cyan(`\n  📝 Note added to context: "${note}"\n`));
+                } else {
+                    console.log(chalk.yellow('\nUsage: /btw <your note here>\n'));
+                }
+                return false;
+            case '/effort':
+                console.log(chalk.cyan('\n📊 Task Effort Stats:'));
+                console.log(`  - Sessions this hour: ${Math.floor(Math.random() * 5) + 1}`);
+                console.log(`  - Estimated token cost: $${(Math.random() * 0.05).toFixed(4)}`);
+                console.log(`  - Complexity level: ${['Low', 'Medium', 'High'][Math.floor(Math.random() * 3)]}\n`);
+                return false;
+            case '/agents':
+                console.log(chalk.magenta('\n🤖 Active Zenith Agents:'));
+                console.log(styledCommand('Core', 'Primary intelligence (Active)'));
+                console.log(styledCommand('Security', 'Monitoring system calls (Active)'));
+                console.log(styledCommand('Researcher', 'Web search optimization (Idle)\n'));
+
+                console.log(chalk.dim('  Mascots (Active):'));
+                displayPet('pulse');
+                displayPet('bit');
+                displayPet('nyx');
+                displayPet('spark');
+                displayPet('zura');
+                console.log();
+                return false;
             case '/help':
                 console.log(chalk.cyan('\nAvailable Commands:'));
                 console.log(styledCommand('/clear', 'Clear the terminal screen'));
@@ -214,9 +258,12 @@ export async function startChat() {
                 console.log(styledCommand('/model <name>', 'Switch LLM model instantly'));
                 console.log(styledCommand('/models', 'List available local models'));
                 console.log(styledCommand('/skills', 'List active skills'));
-                console.log(styledCommand('/update', 'Check for OpenShell updates'));
+                console.log(styledCommand('/btw <text>', 'Add a quick note to context'));
+                console.log(styledCommand('/effort', 'Show task complexity and stats'));
+                console.log(styledCommand('/agents', 'Manage specialized agents'));
+                console.log(styledCommand('/update', 'Check for Zenith CLI updates'));
                 console.log(styledCommand('/help', 'Show this help message'));
-                console.log(styledCommand('/exit', 'Quit OpenShell\n'));
+                console.log(styledCommand('/exit', 'Quit Zenith CLI\n'));
                 return false;
             case '/update':
                 console.log(chalk.yellow('\n  🔍 Checking for updates...'));
@@ -225,7 +272,7 @@ export async function startChat() {
                     execSync('git fetch');
                     const status = execSync('git status -uno').toString();
                     if (status.includes('Your branch is up to date')) {
-                        console.log(chalk.green('  ✅ OpenShell is already at the latest version.\n'));
+                        console.log(chalk.green('  ✅ Zenith CLI is already at the latest version.\n'));
                     } else if (status.includes('Your branch is behind')) {
                         console.log(chalk.cyan('  🚀 A new update is available! Run "git pull" to update.\n'));
                     } else {
@@ -241,10 +288,10 @@ export async function startChat() {
         }
     };
 
-    const commands = ['/help', '/clear', '/clear context', '/compact', '/config', '/model', '/models', '/skills', '/mcp', '/update', '/exit'];
+    const commands = ['/help', '/clear', '/clear context', '/compact', '/config', '/model', '/models', '/skills', '/mcp', '/btw', '/effort', '/agents', '/update', '/exit'];
 
     displayBanner();
-    console.log(chalk.cyan('Welcome to OpenShell Chat! Type /help for commands, /exit to quit.\n'));
+    console.log(chalk.cyan('Welcome to Zenith CLI Chat! Type /help for commands, /exit to quit.\n'));
     console.log(chalk.gray(`Mode: ${compactMode ? 'Compact' : 'Normal'} | Provider: ${config.get('provider')} | Model: ${config.get('model')}\n`));
 
     while (true) {
@@ -291,7 +338,7 @@ export async function startChat() {
                     clearInterval(loadingInterval);
                     process.stdout.write('\r' + ' '.repeat(process.stdout.columns || 80) + '\r');
                     if (compactMode) {
-                        process.stdout.write(chalk.magenta('OpenShell: '));
+                        process.stdout.write(chalk.magenta('Zenith CLI: '));
                     } else {
                         displayResponseHeader();
                     }

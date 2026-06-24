@@ -23,7 +23,7 @@ const program = new Command();
 ensureDirectories();
 
 program
-    .name('openshell')
+    .name('zenith')
     .description('Supercharged AI CLI for your terminal')
     .version('2.0.0')
     .action(async () => {

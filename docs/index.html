@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OpenShell - The Intelligent AI CLI</title>
+    <title>Zenith CLI - The Intelligent AI CLI</title>
     <style>
         * {
             margin: 0;
@@ -250,13 +250,13 @@
 <body>
     <div class="container">
         <header>
-            <div class="logo">$ OpenShell</div>
+            <div class="logo">$ Zenith CLI</div>
             <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">☀</button>
         </header>
 
         <main>
             <section class="hero">
-                <h1 class="hero-title">OpenShell</h1>
+                <h1 class="hero-title">Zenith CLI</h1>
                 <p class="hero-subtitle">The Intelligent AI CLI</p>
                 <p class="hero-description">
                     Bring the power of LLMs to your terminal. Secure, extensible, and built for developers.
@@ -270,7 +270,7 @@
                 </div>
                 <div class="feature">
                     <div class="feature-title">Skills System</div>
-                    <div class="feature-desc">Extend capabilities by dropping files into ~/.openshell/skills/</div>
+                    <div class="feature-desc">Extend capabilities by dropping files into ~/.zenith/skills/</div>
                 </div>
                 <div class="feature">
                     <div class="feature-title">MCP Ready</div>
@@ -292,17 +292,17 @@
 
             <section class="installation">
                 <h2 class="section-title">Quick Start</h2>
-                <p style="opacity: 0.85; margin-bottom: 1.5rem;">Clone, install, and start using OpenShell in minutes.</p>
+                <p style="opacity: 0.85; margin-bottom: 1.5rem;">Clone, install, and start using Zenith CLI in minutes.</p>
                 <div class="code-block">
-                    git clone https://github.com/OpenGitCode/OpenShell.git<br>
-                    cd OpenShell<br>
+                    git clone https://github.com/OpenGitCode/Zenith CLI.git<br>
+                    cd Zenith CLI<br>
                     npm install<br>
                     npm run build<br>
                     npm link
                 </div>
                 <div class="code-block">
-                    openshell config<br>
-                    openshell chat
+                    zenith config<br>
+                    zenith chat
                 </div>
             </section>
 
@@ -310,27 +310,27 @@
                 <h2 class="section-title">Commands</h2>
                 <div class="commands-grid">
                     <div class="command-card">
-                        <div class="command-name">openshell chat</div>
+                        <div class="command-name">zenith chat</div>
                         <div class="command-desc">Interactive AI conversation</div>
                     </div>
                     <div class="command-card">
-                        <div class="command-name">openshell skills</div>
+                        <div class="command-name">zenith skills</div>
                         <div class="command-desc">Manage capabilities</div>
                     </div>
                     <div class="command-card">
-                        <div class="command-name">openshell mcp</div>
+                        <div class="command-name">zenith mcp</div>
                         <div class="command-desc">MCP integrations</div>
                     </div>
                     <div class="command-card">
-                        <div class="command-name">openshell auto</div>
+                        <div class="command-name">zenith auto</div>
                         <div class="command-desc">Configure automation</div>
                     </div>
                     <div class="command-card">
-                        <div class="command-name">openshell doctor</div>
+                        <div class="command-name">zenith doctor</div>
                         <div class="command-desc">System diagnostics</div>
                     </div>
                     <div class="command-card">
-                        <div class="command-name">openshell config</div>
+                        <div class="command-name">zenith config</div>
                         <div class="command-desc">Setup providers</div>
                     </div>
                 </div>
@@ -340,8 +340,8 @@
         <footer>
             <p>Made by OpenGit</p>
             <p style="margin-top: 1rem;">
-                <a href="https://github.com/OpenGitCode/OpenShell" target="_blank">GitHub</a> • 
-                <a href="https://github.com/OpenGitCode/OpenShell/blob/main/LICENSE" target="_blank">MIT License</a>
+                <a href="https://github.com/OpenGitCode/Zenith CLI" target="_blank">GitHub</a> •
+                <a href="https://github.com/OpenGitCode/Zenith CLI/blob/main/LICENSE" target="_blank">MIT License</a>
             </p>
         </footer>
     </div>
@@ -352,11 +352,11 @@
             const current = html.dataset.theme || 'dark';
             const next = current === 'light' ? 'dark' : 'light';
             html.dataset.theme = next;
-            localStorage.setItem('openshell-theme', next);
+            localStorage.setItem('zenith-theme', next);
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            const saved = localStorage.getItem('openshell-theme') || 'dark';
+            const saved = localStorage.getItem('zenith-theme') || 'dark';
             document.documentElement.dataset.theme = saved;
         });
     </script>

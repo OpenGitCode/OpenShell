@@ -8,7 +8,7 @@ export class OpenAIProvider implements Provider {
         const model = config.get('model') || 'gpt-4o';
 
         if (!apiKey) {
-            throw new Error('OpenAI API Key not configured. Use "openshell config" to set it.');
+            throw new Error('OpenAI API Key not configured. Use "zenith config" to set it.');
         }
 
         try {

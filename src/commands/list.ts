@@ -30,7 +30,7 @@ export const listCommand = new Command('list')
 listCommand.command('skills')
     .description('List all available skills')
     .action(() => {
-        console.log(chalk.cyan.bold('\n  📦 OpenShell Skills\n'));
+        console.log(chalk.cyan.bold('\n  📦 Zenith CLI Skills\n'));
         const rows: string[][] = [];
 
         const findSkills = (dir: string) => {
@@ -73,7 +73,7 @@ listCommand.command('skills')
 listCommand.command('automations')
     .description('List all active automations')
     .action(() => {
-        console.log(chalk.magenta.bold('\n  🤖 OpenShell Automations\n'));
+        console.log(chalk.magenta.bold('\n  🤖 Zenith CLI Automations\n'));
         if (!fs.existsSync(AUTO_DIR)) {
             console.log(chalk.yellow('  Automations directory not found.'));
             return;
@@ -83,7 +83,7 @@ listCommand.command('automations')
         if (files.length === 0) {
             console.log(chalk.yellow('  No automations found.'));
         } else {
-            const rows = files.map(f => [f, 'Active', `openshell log ${f}`]);
+            const rows = files.map(f => [f, 'Active', `zenith log ${f}`]);
             console.log(createTable(['Automation', 'Status', 'Log Command'], rows));
         }
         console.log();

@@ -57,7 +57,7 @@ runCommand.command('skill <name>')
         const agent = new Agent();
         const fullPrompt = `Using the following skill definition:\n\n${content}\n\nUser Input: ${userPrompt}`;
         
-        process.stdout.write(chalk.magenta('\n  OpenShell: '));
+        process.stdout.write(chalk.magenta('\n  Zenith CLI: '));
         const response = await agent.ask(fullPrompt, (token) => {
             process.stdout.write(token);
         });

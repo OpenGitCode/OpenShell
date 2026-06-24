@@ -3,7 +3,7 @@ name: sherpa-onnx-tts
 description: Local text-to-speech via sherpa-onnx (offline, no cloud)
 metadata:
   {
-    "openshell":
+    "zenith":
       {
         "emoji": "🔉",
         "os": ["darwin", "linux", "win32"],
@@ -63,16 +63,16 @@ Local TTS using the sherpa-onnx offline CLI.
 
 ## Install
 
-1. Download the runtime for your OS (extracts into `$OPENSHELL_STATE_DIR/tools/sherpa-onnx-tts/runtime`, default `~/.openshell/tools/sherpa-onnx-tts/runtime`)
-2. Download a voice model (extracts into `$OPENSHELL_STATE_DIR/tools/sherpa-onnx-tts/models`, default `~/.openshell/tools/sherpa-onnx-tts/models`)
+1. Download the runtime for your OS (extracts into `$OPENSHELL_STATE_DIR/tools/sherpa-onnx-tts/runtime`, default `~/.zenith/tools/sherpa-onnx-tts/runtime`)
+2. Download a voice model (extracts into `$OPENSHELL_STATE_DIR/tools/sherpa-onnx-tts/models`, default `~/.zenith/tools/sherpa-onnx-tts/models`)
 
 Resolve the active state directory first:
 
 ```bash
-STATE_DIR="${OPENSHELL_STATE_DIR:-$HOME/.openshell}"
+STATE_DIR="${OPENSHELL_STATE_DIR:-$HOME/.zenith}"
 ```
 
-Then write those resolved paths into the active OpenShell config file (`$OPENSHELL_CONFIG_PATH`, default `~/.openshell/openshell.json`):
+Then write those resolved paths into the active Zenith CLI config file (`$OPENSHELL_CONFIG_PATH`, default `~/.zenith/zenith.json`):
 
 ```json5
 {

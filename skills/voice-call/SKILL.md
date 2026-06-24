@@ -1,9 +1,9 @@
 ---
 name: voice-call
-description: Start voice calls via the OpenShell voice-call plugin.
+description: Start voice calls via the Zenith CLI voice-call plugin.
 metadata:
   {
-    "openshell":
+    "zenith":
       {
         "emoji": "📞",
         "skillKey": "voice-call",
@@ -19,8 +19,8 @@ Use the voice-call plugin to start or inspect calls (Twilio, Telnyx, Plivo, or m
 ## CLI
 
 ```bash
-openshell voicecall call --to "+15555550123" --message "Hello from OpenShell"
-openshell voicecall status --call-id <id>
+zenith voicecall call --to "+15555550123" --message "Hello from Zenith CLI"
+zenith voicecall status --call-id <id>
 ```
 
 ## Tool

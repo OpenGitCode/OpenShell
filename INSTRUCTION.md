@@ -1,7 +1,7 @@
-# Guía de Desarrollo – OpenShell
+# Guía de Desarrollo – Zenith CLI
 
 ## 1. Visión General
-**OpenShell** es una CLI de terminal que permite crear, gestionar y usar agentes de IA para automatizar tareas en tu máquina.  
+**Zenith CLI** es una CLI de terminal que permite crear, gestionar y usar agentes de IA para automatizar tareas en tu máquina.
 - **IA**: Cualquier modelo local o remoto (API).  
 - **Interacciones**: Sólo cuando el usuario autoriza explícitamente la acción.  
 - **Persistencia**: Contexto y automatizaciones se guardan en carpetas estructuradas dentro del proyecto.
@@ -11,7 +11,7 @@
 ## 2. Estructura de Directorios
 
 ```
-OpenShell/
+Zenith CLI/
 ├── SKILLS/          # Skills que la IA puede usar (archivo *.md)
 ├── Context/         # Contexto específico de cada modelo
 │   ├── chatgpt/     
@@ -40,7 +40,7 @@ Breve descripción de lo que hace la skill.
 
 ### Ejemplo
 ```bash
-$ openshell run skill Nombre-del-Skill
+$ zenith run skill Nombre-del-Skill
 ```
 ```
 
@@ -70,12 +70,12 @@ action:
 
 | Comando | Descripción | Ejemplo |
 |---------|-------------|---------|
-| `openshell install` | Instala dependencias y configura la estructura | `sudo bash install.sh` |
-| `openshell list skills` | Muestra skills disponibles | `openshell list skills` |
-| `openshell run skill <name>` | Ejecuta una skill específica | `openshell run skill listar_direcciones` |
-| `openshell add automation` | Crea una nueva automatización | `openshell add automation` |
-| `openshell list automations` | Lista las automatizaciones activas | `openshell list automations` |
-| `openshell log <action>` | Muestra logs de una acción | `openshell log backup_daily` |
+| `zenith install` | Instala dependencias y configura la estructura | `sudo bash install.sh` |
+| `zenith list skills` | Muestra skills disponibles | `zenith list skills` |
+| `zenith run skill <name>` | Ejecuta una skill específica | `zenith run skill listar_direcciones` |
+| `zenith add automation` | Crea una nueva automatización | `zenith add automation` |
+| `zenith list automations` | Lista las automatizaciones activas | `zenith list automations` |
+| `zenith log <action>` | Muestra logs de una acción | `zenith log backup_daily` |
 
 ---
 
@@ -86,12 +86,12 @@ action:
    * Operaciones críticas (p.ej. borrar archivos) requieren super‑confirmação:
 
    ```bash
-   $ openshell run skill deleteFile
+   $ zenith run skill deleteFile
    Esto borrará /etc/passwd. ¿Continuar? y
    ```
 
 2. **Protección de Archivos Internos**  
-   * La IA NO puede modificar/eliminar ninguno de los archivos de **OpenShell** (ej. `install.sh`, `config.yaml`).  
+   * La IA NO puede modificar/eliminar ninguno de los archivos de **Zenith CLI** (ej. `install.sh`, `config.yaml`).
 
 3. **Acceso a Carpetas**  
    * La IA sólo puede leer/escribir en carpetas a las que el usuario le concedió permisos (p.ej. `SKILLS`, `Context`, `MCP`).  
@@ -113,17 +113,17 @@ action:
    ## Skill: Listar Directorios
    ...
    EOF
-   OpenShell reload                                           # recarga configuración
+   Zenith CLI reload                                           # recarga configuración
    ```
 
 2. **Ejecutar la Skill**  
    ```bash
-   openshell run skill Listar-Directorios
+   zenith run skill Listar-Directorios
    ```
 
 3. **Crear una Automatización**  
    ```bash
-   openshell add automation
+   zenith add automation
    # Se abrirá el editor con el template:
    # name: my_backup
    # trigger: cron("0 2 * * *")
@@ -134,7 +134,7 @@ action:
 
 4. **Verificar Logs**  
    ```bash
-   openshell log my_backup
+   zenith log my_backup
    ```
 
 ---
@@ -153,12 +153,12 @@ action:
 | Limite | Descripción |
 |--------|-------------|
 | No hacer tareas no autorizadas | La IA no realizará ninguna acción sin consentimiento. |
-| No editar/eliminar OpenShell | Los archivos de core y confiClaro, aquí tienes una versión mejorada y más estructurada de INSTRUCTION.md. He añadido secciones claras, ejemplos de uso y buenas prácticas, manteniendo las restricciones que mencionaste.
+| No editar/eliminar Zenith CLI | Los archivos de core y confiClaro, aquí tienes una versión mejorada y más estructurada de INSTRUCTION.md. He añadido secciones claras, ejemplos de uso y buenas prácticas, manteniendo las restricciones que mencionaste.
 
-    # Guía de Desarrollo – OpenShell
+    # Guía de Desarrollo – Zenith CLI
     
     ## 1. Visión General
-    **OpenShell** es una CLI de terminal que permite crear, gestionar y usar agentes de IA para automatizar tareas en tu máquina.  
+    **Zenith CLI** es una CLI de terminal que permite crear, gestionar y usar agentes de IA para automatizar tareas en tu máquina.
     - **IA**: Cualquier modelo local o remoto (API).  
     - **Interacciones**: Sólo cuando el usuario autoriza explícitamente la acción.  
     - **Persistencia**: Contexto y automatizaciones se guardan en carpetas estructuradas dentro del proyecto.
@@ -168,7 +168,7 @@ action:
     ## 2. Estructura de Directorios
     
 
-OpenShell/
+Zenith CLI/
 ├── SKILLS/          # Skills que la IA puede usar (archivo *.md)
 ├── Context/         # Contexto específico de cada modelo
 │   ├── chatgpt/
@@ -201,7 +201,7 @@ Breve descripción de lo que hace la skill.
 
 ### Ejemplo
 
-    $ openshell run skill Nombre-del-Skill
+    $ zenith run skill Nombre-del-Skill
 
     
     ### 2.2 Carpeta `Context`
@@ -231,17 +231,17 @@ Breve descripción de lo que hace la skill.
 ┌────────────────────────────┬────────────────────────────────────────────────┬────────────────────────────────────────┐
 │ Comando                    │ Descripción                                    │ Ejemplo                                │
 ├────────────────────────────┼────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ openshell install          │ Instala dependencias y configura la estructura │ sudo bash install.sh                   │
+│ zenith install          │ Instala dependencias y configura la estructura │ sudo bash install.sh                   │
 ├────────────────────────────┼────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ openshell list skills      │ Muestra skills disponibles                     │ openshell list skills                  │
+│ zenith list skills      │ Muestra skills disponibles                     │ zenith list skills                  │
 ├────────────────────────────┼────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ openshell run skill <name> │ Ejecuta una skill específica                   │ openshell run skill listar_direcciones │
+│ zenith run skill <name> │ Ejecuta una skill específica                   │ zenith run skill listar_direcciones │
 ├────────────────────────────┼────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ openshell add automation   │ Crea una nueva automatización                  │ openshell add automation               │
+│ zenith add automation   │ Crea una nueva automatización                  │ zenith add automation               │
 ├────────────────────────────┼────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ openshell list automations │ Lista las automatizaciones activas             │ openshell list automations             │
+│ zenith list automations │ Lista las automatizaciones activas             │ zenith list automations             │
 ├────────────────────────────┼────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ openshell log <action>     │ Muestra logs de una acción                     │ openshell log backup_daily             │
+│ zenith log <action>     │ Muestra logs de una acción                     │ zenith log backup_daily             │
 └────────────────────────────┴────────────────────────────────────────────────┴────────────────────────────────────────┘
 
 -------------------------------------------------
@@ -255,12 +255,12 @@ Breve descripción de lo que hace la skill.
        
         * Operaciones críticas (p.ej. borrar archivos) requieren super‑confirmação:
        
-           $ openshell run skill deleteFile
+           $ zenith run skill deleteFile
            Esto borrará /etc/passwd. ¿Continuar? y
     2. **Protección de Archivos Internos**  
        
        
-        * La IA NO puede modificar/eliminar ninguno de los archivos de **OpenShell** (ej. `install.sh`, `config.yaml`).
+        * La IA NO puede modificar/eliminar ninguno de los archivos de **Zenith CLI** (ej. `install.sh`, `config.yaml`).
     3. **Acceso a Carpetas**  
        
        
@@ -286,13 +286,13 @@ Breve descripción de lo que hace la skill.
            ## Skill: Listar Directorios
            ...
            EOF
-           OpenShell reload                                           # recarga configuración
+           Zenith CLI reload                                           # recarga configuración
     2. **Ejecutar la Skill**  
        
-           openshell run skill Listar-Directorios
+           zenith run skill Listar-Directorios
     3. **Crear una Automatización**  
        
-           openshell add automation
+           zenith add automation
            # Se abrirá el editor con el template:
            # name: my_backup
            # trigger: cron("0 2 * * *")
@@ -301,7 +301,7 @@ Breve descripción de lo que hace la skill.
            #   path: scripts/backup.sh
     4. **Verificar Logs**  
        
-           openshell log my_backup
+           zenith log my_backup
 
 -------------------------------------------------
 
@@ -321,7 +321,7 @@ Breve descripción de lo que hace la skill.
 ├────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
 │ No hacer tareas no autorizadas     │ La IA no realizará ninguna acción sin consentimiento.             │
 ├────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
-│ No editar/eliminar OpenShell       │ Los archivos de core y configuraciones no pueden ser modificados. │
+│ No editar/eliminar Zenith CLI       │ Los archivos de core y configuraciones no pueden ser modificados. │
 ├────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
 │ No acceder a carpetas restringidas │ Solo carpetas dentro de la estructura designada.                  │
 ├────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤

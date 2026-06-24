@@ -20,13 +20,13 @@ function createTable(headers: string[], rows: string[][]) {
 }
 
 export async function runConfig() {
-    console.log(chalk.cyan.bold('\n  ⚙️  OpenShell Configuration Wizard\n'));
+    console.log(chalk.cyan.bold('\n  ⚙️  Zenith CLI Configuration Wizard\n'));
     const answers = await inquirer.prompt([
         {
             type: 'list',
             name: 'provider',
             message: 'Select LLM Provider:',
-            choices: ['openai', 'anthropic', 'openrouter', 'ollama', 'gemini'],
+            choices: ['openai', 'anthropic', 'openrouter', 'ollama', 'gemini', 'groq'],
             default: config.get('provider')
         },
         {
