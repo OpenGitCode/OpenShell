@@ -54,7 +54,6 @@ export class Agent {
     }
 
     async ask(userInput: string, onToken?: (token: string) => void): Promise<string> {
-        const skillsSummary = getSkillsSummary();
         
         // Procesar menciones de archivos @[archivo.ext]
         const fileRegex = /@\[(.*?)\]/g;
