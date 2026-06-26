@@ -55,8 +55,9 @@ export class Memory {
         
         return keys.map(k => {
             const l = this.learnings[k];
+            if (!l) return '';
             return `- Preferencia aprendida [${k}]: ${JSON.stringify(l.value)} (Confianza: ${l.confidence})`;
-        }).join('\n');
+        }).filter(Boolean).join('\n');
     }
 
     public getLearning(key: string): any {
