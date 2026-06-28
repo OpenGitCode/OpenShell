@@ -72,7 +72,6 @@ export class Agent {
             }
         }
 
-        const skillsSummary = getSkillsSummary();
         const userLearnings = this.memory.getRecall();
 
         const systemPrompt = `You are OpenShell, a professional and secure AI assistant by OpenGit.
